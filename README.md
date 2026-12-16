@@ -11,6 +11,26 @@ cost summary per vehicle.
   SQLite file, so you can swap implementations without losing data.
 * **Docs:** `docs/` — deployment, lookup-id catalogue, powertrain service rules.
 
+## Live demo (GitHub Pages)
+
+🚗 **Try the static demo:** [https://kltso1212.github.io/car-your-log-book/](https://kltso1212.github.io/car-your-log-book/)
+
+**Demo Mode** runs entirely in the browser — no backend or database is
+required. It starts with three sample vehicles and sample records; any changes
+you make and any receipt/avatar images you upload stay in that browser only
+(`localStorage` + IndexedDB). This is for testing only — please do not enter
+real personal data. Use the notice pinned at the bottom-left of the page to
+reset the demo data.
+
+To run Demo Mode locally:
+
+```bash
+cd reactjs
+npm install
+npm run start:demo   # local demo → http://localhost:3000
+npm run build:demo   # static demo bundle → reactjs/build/
+```
+
 ## Quick start
 
 ### Docker Compose (recommended)
@@ -123,3 +143,7 @@ Wi-Fi can open `http://<PC-IP>:3000` with no rebuild.
   [`python/README.md`](python/README.md) ·
   [`dotnet/README.md`](dotnet/README.md) ·
   [`springboot/README.md`](springboot/README.md)
+
+## License
+
+[MIT](LICENSE) © 2026 kltso1212

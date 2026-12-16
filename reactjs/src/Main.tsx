@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { getVehicles } from './services/api';
+import { DEMO_MODE } from './services/demoConfig';
 import { normalizeVehicleType } from './types/Vehicle';
 import type { Vehicle } from './types/Vehicle';
 import { PageContext } from './contexts/PageContext';
@@ -63,9 +64,12 @@ function AppShell() {
 }
 
 export default function Main() {
+  // GitHub Pages (and other static hosts) cannot rewrite deep links to
+  // index.html. HashRouter keeps every route inside index.html for the demo.
+  const Router = DEMO_MODE ? HashRouter : BrowserRouter;
   return (
-    <BrowserRouter>
+    <Router>
       <AppShell />
-    </BrowserRouter>
+    </Router>
   );
 }

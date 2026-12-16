@@ -17,7 +17,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "start:demo": "node scripts/run-demo.js start",
     "build": "react-scripts build",
+    "build:demo": "node scripts/run-demo.js build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
