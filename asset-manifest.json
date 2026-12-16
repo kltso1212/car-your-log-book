@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/car-your-log-book/static/css/main.ff208c15.css",
+    "main.js": "/car-your-log-book/static/js/main.6b206c99.js",
+    "static/js/453.d5036fdb.chunk.js": "/car-your-log-book/static/js/453.d5036fdb.chunk.js",
+    "index.html": "/car-your-log-book/index.html",
+    "main.ff208c15.css.map": "/car-your-log-book/static/css/main.ff208c15.css.map",
+    "main.6b206c99.js.map": "/car-your-log-book/static/js/main.6b206c99.js.map",
+    "453.d5036fdb.chunk.js.map": "/car-your-log-book/static/js/453.d5036fdb.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ff208c15.css",
+    "static/js/main.6b206c99.js"
+  ]
+}
