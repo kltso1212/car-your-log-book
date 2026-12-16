@@ -9,6 +9,9 @@ const action = process.argv[2] === 'build' ? 'build' : 'start';
 const script = action === 'build'
   ? require.resolve('react-scripts/scripts/build')
   : require.resolve('react-scripts/scripts/start');
+// GitHub Pages project sites live under /<repo-name>/; allow a custom
+// PUBLIC_URL (or a user site at /) when building the static demo.
+const publicUrl = process.env.PUBLIC_URL || '/car-your-log-book/';
 
 const child = spawn(process.execPath, [script], {
   cwd: path.join(__dirname, '..'),
@@ -16,7 +19,7 @@ const child = spawn(process.execPath, [script], {
   env: {
     ...process.env,
     REACT_APP_DEMO_MODE: 'true',
-    ...(action === 'build' ? { CI: 'false' } : {}),
+    ...(action === 'build' ? { CI: 'false', PUBLIC_URL: publicUrl } : {}),
   },
 });
 
