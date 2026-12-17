@@ -1,8 +1,8 @@
 # reactjs — frontend
 
-React + TypeScript single-page app for 車理數簿. Talks to any one of the
-four backends (`nodejs`, `python`, `dotnet`, `springboot`) over the shared
-REST API — see the [root README](../README.md) for the route table.
+React + TypeScript single-page app for 車理數簿. Talks to the Node.js
+backend (`nodejs`) over the REST API — see the [root README](../README.md)
+for the route table.
 
 ## Stack
 

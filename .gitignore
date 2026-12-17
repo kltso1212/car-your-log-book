@@ -1,11 +1,7 @@
 # Dependencies
 node_modules/
 
-# Python
-__pycache__/
-*.py[cod]
-
-# SQLite dev databases (created on first run, per backend)
+# SQLite dev databases (created on first run)
 *.db
 *.db-wal
 *.db-shm
@@ -23,4 +19,3 @@ uploads/
 
 # IDE / tooling output
 tsconfig-resolved.json
-*.csproj.user

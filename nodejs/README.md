@@ -1,9 +1,8 @@
 # nodejs — backend (Express)
 
-Reference implementation of the 車理數簿 REST API. Express 5 + SQLite via the
-built-in `node:sqlite` module (no native/`pg` dependency). Same routes,
-status codes and messages as `python`, `dotnet` and `springboot` — see the
-[root README](../README.md) for the shared route table.
+Node.js backend for the 車理數簿 REST API. Express 5 + SQLite via the
+built-in `node:sqlite` module (no native/`pg` dependency). See the
+[root README](../README.md) for the route table.
 
 ## Stack
 
@@ -34,7 +33,7 @@ node server.js             # http://localhost:5000
 |---|---|---|
 | `PORT` | `5000` | |
 | `HOST` | `0.0.0.0` | Keep for containers |
-| `SQLITE_PATH` | `../sqlite.db` | Repo-root file shared across backends; compose sets `/data/sqlite.db` |
+| `SQLITE_PATH` | `../sqlite.db` | Repo-root database file; compose sets `/data/sqlite.db` |
 | `CORS_ORIGIN` | `*` | `*`/empty = allow all (local/LAN). Cloud: comma-separated explicit URL(s) |
 
 ## API

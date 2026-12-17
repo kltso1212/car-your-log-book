@@ -1,12 +1,11 @@
 # Deploy matrix
 
-Pick **one** backend — `nodejs`, `python`, `dotnet`, `springboot` are
-alternative implementations of the same API. The frontend (`reactjs`)
-works against any of them.
+The app uses the Node.js backend (`nodejs`, Express) with the frontend
+(`reactjs`).
 
 | Mode | Backend DB | Frontend API URL | Command |
 |---|---|---|---|
-| Local dev | repo-root `sqlite.db` (shared, zero-config) | `http://localhost:5000` (default; LAN IPs auto-detected) | `cd nodejs && npm install && npm start` (or `python`, `dotnet run`, spring-boot) |
+| Local dev | repo-root `sqlite.db` (zero-config) | `http://localhost:5000` (default; LAN IPs auto-detected) | `cd nodejs && npm install && npm start` |
 | Compose | `/data/sqlite.db` on `sqlite-data` volume | same as local | `docker compose up --build` → http://localhost:3000 |
 | Compose single-origin | same volume | `/api` via nginx proxy (no CORS) | build frontend with `REACT_APP_API_URL=/api` |
 | Cloud | same image, `SQLITE_PATH=/data/sqlite.db` + persistent disk, **1 replica** | backend URL or `/api` | see per-platform notes |
@@ -16,7 +15,6 @@ works against any of them.
 | Var | Local default | Container / cloud |
 |---|---|---|
 | `SQLITE_PATH` | repo-root `sqlite.db` (code default, no `.env` needed) | `/data/sqlite.db` (set by `docker-compose.yml`) |
-| `ConnectionStrings__DefaultConnection` (dotnet only) | `Data Source=../sqlite.db` (`appsettings.json`) | `Data Source=/data/sqlite.db` |
 | `PORT` / `HOST` | `5000` / `0.0.0.0` | cloud assigns `PORT`; keep `HOST=0.0.0.0` or the container is unreachable |
 | `CORS_ORIGIN` | `*` (localhost + LAN phones work with no edits) | `https://<frontend-url>` — required when frontend and backend are on different origins |
 | `REACT_APP_API_URL` | `http://localhost:5000` (**baked at frontend build time**) | Option A: `https://<backend-url>` (rebuild frontend) · Option B: `/api` (nginx proxies to backend, no rebuild per env, no CORS) |
@@ -25,9 +23,9 @@ works against any of them.
 
 ## Health checks
 
-All backends serve `GET /health` → `{"status": "ok"}`:
+The backend serves `GET /health` → `{"status": "ok"}`:
 
-* nodejs: `server.js` · python: `main.py` · dotnet: `Controllers/HealthController.cs` · springboot: `controllers/HealthController.java`
+* nodejs: `server.js`
 
 Point the platform's health check at `/health` (backend service) or `/health` on the
 frontend (proxied to the backend when built with `/api`).
@@ -46,13 +44,12 @@ Rules of thumb for this app:
 * personal / family use, 1 replica + persistent disk → stay on SQLite;
 * multi-user, autoscaling, or zero-downtime deploys → move to Postgres
   (`Neon`, `Supabase`, `Cloud SQL`, `Railway Postgres`), which means swapping
-  the DB driver in each backend you ship (`node:sqlite` → `pg`,
-  `sqlite3` → `psycopg`, `sqlite-jdbc`, `Microsoft.Data.Sqlite` → `Npgsql`).
+  the DB driver in the backend (`node:sqlite` → `pg`).
 
-## Per-platform notes (backend = any one `*/Dockerfile`)
+## Per-platform notes (backend = `nodejs/Dockerfile`)
 
 * **Render / Railway:** new Web Service from the repo, Dockerfile path
-  `nodejs/Dockerfile` (or `python`/`dotnet`/`springboot`), health check path
+  `nodejs/Dockerfile`, health check path
   `/health`, add a persistent disk mounted at `/data`, set `SQLITE_PATH`,
   `CORS_ORIGIN`, `PORT` is auto-injected. Frontend: static site from `reactjs`
   (`npm run build`, publish `build/`) with `REACT_APP_API_URL` set to the

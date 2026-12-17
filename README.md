@@ -5,10 +5,7 @@ servicing, insurance, licence (牌費), tunnels, parking and fines — with a
 cost summary per vehicle.
 
 * **Frontend:** `reactjs/` — React SPA (CRA + TypeScript).
-* **Backends:** four *alternative* implementations of the **same REST API** —
-  `nodejs/` (Express), `python/` (FastAPI), `dotnet/` (ASP.NET Core),
-  `springboot/` (Spring Boot). **Run any one at a time**; they share one
-  SQLite file, so you can swap implementations without losing data.
+* **Backend:** `nodejs/` — Express 5 REST API over SQLite (`node:sqlite`).
 * **Docs:** `docs/` — deployment, lookup-id catalogue, powertrain service rules.
 
 ## Live demo (GitHub Pages)
@@ -44,11 +41,8 @@ docker compose up --build
 ### Local development
 
 ```bash
-# Terminal 1 — backend (pick ONE)
-cd nodejs     && npm install && node server.js                 # Express, port 5000
-cd python     && pip install -r requirements.txt && uvicorn main:app --port 5000
-cd dotnet     && dotnet run                                     # port 5000
-cd springboot && .\mvnw.cmd spring-boot:run                     # port 5000
+# Terminal 1 — backend
+cd nodejs && npm install && node server.js                      # Express, port 5000
 
 # Terminal 2 — frontend
 cd reactjs && npm install && npm start                          # port 3000
@@ -63,11 +57,8 @@ no migration step needed.
 |---|---|
 | `reactjs/` | React + TypeScript frontend (CRA), nginx Docker image |
 | `nodejs/` | Express 5 backend (`node:sqlite`, Node 22.5+) |
-| `python/` | FastAPI backend (uvicorn) |
-| `dotnet/` | ASP.NET Core backend (EF Core + SQLite) |
-| `springboot/` | Spring Boot backend (JPA + SQLite) |
 | `docs/` | Deployment matrix, lookup-id master map, service-item rules |
-| `docker-compose.yml` | One backend + frontend, shared `sqlite-data` volume |
+| `docker-compose.yml` | Node.js backend + frontend, shared `sqlite-data` volume |
 | `.env.example` | Root-level knobs (ports, CORS, API URL) |
 | `sqlite.db` | Shared database (auto-created; gitignored) |
 
@@ -94,7 +85,7 @@ Free-text extras live beside the id arrays: `custom_item` (service),
 
 ## API
 
-Base URL defaults to `http://localhost:5000`. All backends serve the same
+Base URL defaults to `http://localhost:5000`. The backend serves these
 routes, status codes and (mostly Chinese) messages:
 
 | Route group | List | Create | Update | Delete |
@@ -113,7 +104,7 @@ routes, status codes and (mostly Chinese) messages:
 Common errors: `400 車牌無效 / 車輛類別無效 / 年份無效`,
 `404 找不到車輛 / 找不到…記錄`, `409 車輛已被註冊 / …記錄已存在`.
 
-See each backend's `README.md` for exact per-implementation notes.
+See [`nodejs/README.md`](nodejs/README.md) for backend-specific notes.
 
 ## Configuration
 
@@ -139,10 +130,7 @@ Wi-Fi can open `http://<PC-IP>:3000` with no rebuild.
 * [`docs/powertrain-service-items.md`](docs/powertrain-service-items.md) —
   which service items apply per powertrain.
 * Sub-projects: [`reactjs/README.md`](reactjs/README.md) ·
-  [`nodejs/README.md`](nodejs/README.md) ·
-  [`python/README.md`](python/README.md) ·
-  [`dotnet/README.md`](dotnet/README.md) ·
-  [`springboot/README.md`](springboot/README.md)
+  [`nodejs/README.md`](nodejs/README.md)
 
 ## License
 

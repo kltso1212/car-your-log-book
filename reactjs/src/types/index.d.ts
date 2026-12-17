@@ -13,7 +13,7 @@ export interface VendorOption {
 
 export interface FuelRecord {
   id?: number | string; // surrogate PK (bigint; node pg returns string)
-  Id?: number | string; // dotnet serializes PascalCase
+  Id?: number | string; // legacy PascalCase key
   date: string;
   odm: number;
   vendor: number;
