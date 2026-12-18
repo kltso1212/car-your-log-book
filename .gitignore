@@ -19,3 +19,14 @@ uploads/
 
 # IDE / tooling output
 tsconfig-resolved.json
+
+# Archify generated diagrams, receipts and review evidence
+.archify/
+
+# Docker Compose per-machine overrides
+docker-compose.override.yml
+
+# Docker image / volume archives (docker save, docker export, manual backups)
+*.tar
+*.tar.gz
+*.tgz
