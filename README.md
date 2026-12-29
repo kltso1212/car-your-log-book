@@ -173,8 +173,5 @@ copyright and permission notice are kept.
   - IP: app code, UI design and demo sample data are original work by KL Tso;
     open-source dependencies and Google/Microsoft/Yahoo calendar marks belong
     to their respective owners
-- Because the project is MIT-licensed, the in-app terms do **not** restrict
-  copying, modification or commercial use. If the license ever changes,
-  update `LICENSE`, this README and the About dialog together.
 
 ![About / Terms dialog](screenshots/02-about-demo.png)
