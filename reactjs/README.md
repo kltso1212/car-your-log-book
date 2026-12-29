@@ -16,7 +16,7 @@ for the route table.
 |---|---|
 | `src/Main.tsx` | Router + app shell: vehicle picker, navbar, routes |
 | `src/pages/` | One page per tab (`FuelRecordPage`, `ChargePage`, `ServicePage`, `InsurancePage`, `LicencePage`, `TunnelPage`, `ParkingPage`, `FinePage`, `SummaryPage`, …) |
-| `src/components/` | Per-record table/card/dialog triplets, `VehicleSelect`, `NavigationBar`, `VehicleDialog` |
+| `src/components/` | Per-record table/card/dialog triplets, `VehicleSelect`, `NavigationBar`, `VehicleDialog`, `AboutModal` (shared About/Terms dialog for demo + production) |
 | `src/services/api.ts` | axios instance + all API calls; base-URL resolution |
 | `src/contexts/` | React contexts (vehicle, current page, per-record lists) |
 | `src/types/` | Shared types + lookup-id constants (mirror `docs/lookup-ids.md`) |

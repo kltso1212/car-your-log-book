@@ -19,6 +19,12 @@ you make and any receipt/avatar images you upload stay in that browser only
 real personal data. Use the notice pinned at the bottom-left of the page to
 reset the demo data.
 
+Both the demo and the full (backend-connected) app expose the same
+**About / Terms** dialog from the `ⓘ` button in the header and the
+`關於／使用條款` link in the footer. The privacy text adapts to the mode:
+Demo Mode stores data only in the browser, while the full app stores it in
+the backend SQLite database and `uploads/` folder you connect to.
+
 To run Demo Mode locally:
 
 ```bash
@@ -60,6 +66,8 @@ no migration step needed.
 | `docs/` | Deployment matrix, lookup-id master map, service-item rules |
 | `docker-compose.yml` | Node.js backend + frontend, shared `sqlite-data` volume |
 | `.env.example` | Root-level knobs (ports, CORS, API URL) |
+| `LICENSE` | MIT License |
+| `screenshots/` | Screenshots used in this README |
 | `sqlite.db` | Shared database (auto-created; gitignored) |
 
 ## Data model
@@ -132,6 +140,41 @@ Wi-Fi can open `http://<PC-IP>:3000` with no rebuild.
 * Sub-projects: [`reactjs/README.md`](reactjs/README.md) ·
   [`nodejs/README.md`](nodejs/README.md)
 
-## License
+## Screenshots
 
-[MIT](LICENSE) © 2026 kltso1212
+| Demo summary | About / Terms dialog (Demo Mode) |
+| --- | --- |
+| ![Demo summary](screenshots/01-demo-home.png) | ![About dialog](screenshots/02-about-demo.png) |
+
+| About / Terms on mobile |
+| --- |
+| ![About dialog on mobile](screenshots/03-about-mobile-demo.png) |
+
+## License & terms
+
+This project is released under the [MIT License](LICENSE): you are free to
+use, modify, share and distribute it (including commercially) as long as the
+copyright and permission notice are kept.
+
+- **Author:** KL Tso ([GitHub](https://github.com/kltso1212))
+- **In-app dialog:** open `關於《車理數簿》` from the header `ⓘ` button or the footer
+  `關於／使用條款` link in either build. It covers:
+  - author and © 2026 copyright notice, GitHub profile and source links
+  - MIT summary with a link to `LICENSE`
+  - terms: personal record/reference use only, not professional advice;
+    provided “as is” without warranties and no liability for loss, data loss
+    or calculation errors; check amounts/due dates against official sources;
+    demo sample data is fictional and not for real personal data
+  - privacy: **Demo Mode** keeps everything in the browser (`localStorage` +
+    IndexedDB), sends nothing to a server, and uses no accounts, cookies, ads
+    or analytics; **full app** stores what you enter in the backend SQLite
+    database and `uploads/` folder you connect to, with no accounts, cookies,
+    ads or analytics
+  - IP: app code, UI design and demo sample data are original work by KL Tso;
+    open-source dependencies and Google/Microsoft/Yahoo calendar marks belong
+    to their respective owners
+- Because the project is MIT-licensed, the in-app terms do **not** restrict
+  copying, modification or commercial use. If the license ever changes,
+  update `LICENSE`, this README and the About dialog together.
+
+![About / Terms dialog](screenshots/02-about-demo.png)
