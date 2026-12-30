@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { DEMO_MODE } from '../services/demoConfig';
 
-const AUTHOR_URL = 'https://github.com/kltso1212';
+const AUTHOR_NAME = 'The Padding Bits';
+const CREDIT_LINE = 'Over-engineered by The Padding Bits';
+const AUTHOR_URL = 'https://github.com/the-padding-bits';
 const REPO_URL = 'https://github.com/kltso1212/car-your-log-book';
 const LICENSE_URL = `${REPO_URL}/blob/master/LICENSE`;
 
@@ -64,8 +66,9 @@ export default function AboutModal({ onClose }: { onClose: () => void }) {
             <div className="about-author-mark" aria-hidden="true">車</div>
             <div>
               <div className="about-author-name">
-                KL Tso <span className="about-copy">© 2026</span>
+                {AUTHOR_NAME} <span className="about-copy">© 2026</span>
               </div>
+              <div className="about-credit">{CREDIT_LINE}</div>
               <div className="about-author-links">
                 <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
                 <span aria-hidden="true">·</span>
@@ -108,7 +111,7 @@ export default function AboutModal({ onClose }: { onClose: () => void }) {
           <section className="about-section">
             <h3>智識產權</h3>
             <p>
-              應用程式碼、介面設計及示範樣本資料由 KL Tso 原創。開源相依套件依其各自授權條款使用；Google、Microsoft、Yahoo 日曆及相關標誌屬其各自擁有人所有，本應用與其無關。
+              應用程式碼、介面設計及示範樣本資料由 {AUTHOR_NAME} 原創。開源相依套件依其各自授權條款使用；Google、Microsoft、Yahoo 日曆及相關標誌屬其各自擁有人所有，本應用與其無關。
             </p>
           </section>
         </div>

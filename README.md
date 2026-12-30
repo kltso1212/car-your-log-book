@@ -1,5 +1,7 @@
 # 車理數簿 | Car Your Log Book
 
+> **Over-engineered by The Padding Bits**
+
 A personal vehicle logbook: register your cars, then track fuel/charging,
 servicing, insurance, licence (牌費), tunnels, parking and fines — with a
 cost summary per vehicle.
@@ -156,7 +158,8 @@ This project is released under the [MIT License](LICENSE): you are free to
 use, modify, share and distribute it (including commercially) as long as the
 copyright and permission notice are kept.
 
-- **Author:** KL Tso ([GitHub](https://github.com/kltso1212))
+- **Author:** [The Padding Bits](https://github.com/the-padding-bits)
+- **Credit line:** Over-engineered by The Padding Bits
 - **In-app dialog:** open `關於《車理數簿》` from the header `ⓘ` button or the footer
   `關於／使用條款` link in either build. It covers:
   - author and © 2026 copyright notice, GitHub profile and source links
@@ -170,8 +173,9 @@ copyright and permission notice are kept.
     or analytics; **full app** stores what you enter in the backend SQLite
     database and `uploads/` folder you connect to, with no accounts, cookies,
     ads or analytics
-  - IP: app code, UI design and demo sample data are original work by KL Tso;
-    open-source dependencies and Google/Microsoft/Yahoo calendar marks belong
-    to their respective owners
-
-![About / Terms dialog](screenshots/02-about-demo.png)
+  - IP: app code, UI design and demo sample data are original work by
+    The Padding Bits; open-source dependencies and Google/Microsoft/Yahoo
+    calendar marks belong to their respective owners
+- Because the project is MIT-licensed, the in-app terms do **not** restrict
+  copying, modification or commercial use. If the license ever changes,
+  update `LICENSE`, this README and the About dialog together.

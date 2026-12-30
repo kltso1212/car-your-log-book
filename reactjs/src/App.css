@@ -208,6 +208,13 @@
   color: var(--text-muted);
 }
 
+.about-credit {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .about-author-links {
   display: flex;
   align-items: center;
