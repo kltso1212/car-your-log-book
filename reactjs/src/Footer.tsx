@@ -6,7 +6,7 @@ export default function Footer({ onOpenAbout }: { onOpenAbout: () => void }) {
             <div>
                 <p>揸定唔揸，養得起先好揸。</p>
                 <p className="footer-about-row">
-                    © 2026 The Padding Bits · Over-engineered by The Padding Bits ·{' '}
+                    Over-engineered by The Padding Bits © 2026 {' '}
                     <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">MIT License</a>
                     {' '}·{' '}
                     <button

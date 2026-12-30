@@ -144,13 +144,17 @@ Wi-Fi can open `http://<PC-IP>:3000` with no rebuild.
 
 ## Screenshots
 
-| Demo summary | About / Terms dialog (Demo Mode) |
+| Demo summary | Fuel log |
 | --- | --- |
-| ![Demo summary](screenshots/01-demo-home.png) | ![About dialog](screenshots/02-about-demo.png) |
+| ![Demo summary](screenshots/01-demo-home.png) | ![Fuel log](screenshots/02-demo-fuel.png) |
 
-| About / Terms on mobile |
-| --- |
-| ![About dialog on mobile](screenshots/03-about-mobile-demo.png) |
+| EV charging | Servicing |
+| --- | --- |
+| ![EV charging](screenshots/03-demo-charge.png) | ![Servicing](screenshots/04-demo-service.png) |
+
+| Tunnels | Insurance |
+| --- | --- |
+| ![Tunnels](screenshots/05-demo-tunnel.png) | ![Insurance](screenshots/06-demo-insurance.png) |
 
 ## License & terms
 
@@ -159,7 +163,6 @@ use, modify, share and distribute it (including commercially) as long as the
 copyright and permission notice are kept.
 
 - **Author:** [The Padding Bits](https://github.com/the-padding-bits)
-- **Credit line:** Over-engineered by The Padding Bits
 - **In-app dialog:** open `關於《車理數簿》` from the header `ⓘ` button or the footer
   `關於／使用條款` link in either build. It covers:
   - author and © 2026 copyright notice, GitHub profile and source links
